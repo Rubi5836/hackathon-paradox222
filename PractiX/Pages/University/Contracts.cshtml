@@ -1,0 +1,115 @@
+@page
+@model ContractsModel
+@{
+    ViewData["Title"] = "Договоры";
+    ViewData["Active"] = "contracts";
+    var sel = Model.Selected;
+    var issuesRoute = Model.OnlyIssues ? "1" : null;
+}
+<div class="heading">
+    <div>
+        <h1>Договоры и статусы</h1>
+        <p class="lead">@Model.UniversityName · @Model.Semester · @Model.Total @Ru.Plural(Model.Total, "договор", "договора", "договоров")</p>
+    </div>
+    <a class="btn secondary" asp-page="/University/Index">К обзору →</a>
+</div>
+
+<div class="ai">
+    @if (Model.Flagged > 0)
+    {
+        <h2>✨ ИИ-проверка: в @Model.Flagged @Ru.Plural(Model.Flagged, "договоре", "договорах", "договорах") пропущены поля</h2>
+    }
+    else
+    {
+        <h2>✨ ИИ-проверка: замечаний нет</h2>
+    }
+    <p>Проверь замечания перед подписанием. ИИ не подписывает документы — решение принимает человек.</p>
+</div>
+
+<section class="card table reg">
+    <div class="filters">
+        <p>Все договоры  @Model.Total</p>
+        <form method="get">
+            <input type="hidden" name="issues" value="@issuesRoute" />
+            <span class="sel btn secondary">
+                <select name="status" aria-label="Статус" onchange="this.form.submit()">
+                    <option value="" selected="@(Model.StatusFilter is null)">Все статусы</option>
+                    @foreach (var s in Enum.GetValues<ContractStatus>())
+                    {
+                        <option value="@s" selected="@(Model.StatusFilter == s.ToString())">@ContractsModel.StatusText(s)</option>
+                    }
+                </select>
+            </span>
+        </form>
+        <a class="btn @(Model.OnlyIssues ? "primary" : "secondary")" asp-page="/University/Contracts"
+           asp-route-status="@Model.StatusFilter" asp-route-issues="@(Model.OnlyIssues ? null : "1")">Только с замечаниями · @Model.Flagged</a>
+    </div>
+
+    <div class="ut-row ut-head cols6"><span>Договор / студент</span><span>Компания</span><span>Кафедра</span><span>Статус</span><span>Проверка ИИ</span><span>Действие</span></div>
+    @foreach (var c in Model.Rows)
+    {
+        <div class="ut-row cols6 contract @(sel?.Id == c.Id ? "sel-row" : "")">
+            <span class="name"><b>@c.Id</b><small>@c.Student</small></span>
+            <span>@c.Company</span>
+            <span>@c.Department</span>
+            <span><span class="badge @ContractsModel.StatusCss(c.Status)">@ContractsModel.StatusText(c.Status)</span></span>
+            <span class="@(c.Missing > 0 ? "warn" : "ok")">@(c.Missing > 0 ? $"Пропущены поля: {c.Missing}" : "Без замечаний")</span>
+            <span>
+                <a class="btn secondary" asp-page="/University/Contracts" asp-route-id="@c.Id"
+                   asp-route-status="@Model.StatusFilter" asp-route-issues="@issuesRoute" asp-fragment="detail">@(c.Missing > 0 ? "Исправить" : "Открыть")</a>
+            </span>
+        </div>
+    }
+    @if (Model.Rows.Count == 0)
+    {
+        <p class="empty">Нет договоров под выбранный фильтр.</p>
+    }
+</section>
+
+@if (sel is not null)
+{
+    <section class="card detail" id="detail">
+        <form method="post">
+            <input type="hidden" name="id" value="@sel.Id" />
+            <input type="hidden" name="status" value="@Model.StatusFilter" />
+            <input type="hidden" name="issues" value="@issuesRoute" />
+
+            <h2>@sel.Id · @sel.Company · @sel.Student</h2>
+            <span class="badge @ContractsModel.StatusCss(sel.Status)">@ContractsModel.StatusText(sel.Status)</span>
+
+            <div class="pair">
+                <label class="field">
+                    <span>Контакт наставника *</span>
+                    <input name="mentor" value="@sel.MentorContact" placeholder="Не заполнено" maxlength="120"
+                           class="@(string.IsNullOrWhiteSpace(sel.MentorContact) ? "need" : "")" />
+                </label>
+                <label class="field">
+                    <span>Плановое количество часов *</span>
+                    <input name="hours" inputmode="numeric" value="@sel.PlannedHours" placeholder="Не заполнено" maxlength="4"
+                           class="@(sel.PlannedHours is null or <= 0 ? "need" : "")" />
+                </label>
+            </div>
+
+            @if (sel.Missing > 0)
+            {
+                <p class="small muted">Запроси данные у компании, затем проверь договор и передай его на подпись.</p>
+                @if (sel.RequestedAtUtc is not null)
+                {
+                    <p class="note">Запрос компании уже отправлен. Заполни поля, когда она ответит.</p>
+                }
+            }
+            else
+            {
+                <p class="small muted">Все обязательные поля заполнены. Проверь договор и передай его на подпись.</p>
+            }
+
+            <div class="actions">
+                @if (sel.Missing > 0)
+                {
+                    <button type="submit" class="btn primary" asp-page-handler="Request">Запросить данные у компании</button>
+                }
+                <button type="submit" class="btn secondary" asp-page-handler="Save">Сохранить изменения</button>
+            </div>
+        </form>
+    </section>
+}

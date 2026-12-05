@@ -1,0 +1,82 @@
+@page
+@model PractiX.Pages.Student.DiaryModel
+@{
+    Layout = "_StudentLayout"; ViewData["Title"] = "PractiX · Дневник"; ViewData["Active"] = "diary";
+    var missing = Model.Missing;
+}
+<div class="row top">
+  <div class="grow col6"><h1 class="h1">Дневник практики</h1><p class="mute14">Cloud Team · QA-стажёр · 1 сентября — 12 октября</p></div>
+  <span class="pill c4">Практика идёт</span>
+</div>
+<div class="weeks">
+  @for (var w = 1; w <= 6; w++)
+  {
+    <a class="wk @(w == Model.Week ? "on" : "")" asp-page="/Student/Diary" asp-route-week="@w">Неделя @w</a>
+  }
+</div>
+<div class="row top g24">
+  <aside class="draft">
+    <h2 class="draft-title">✨ Черновик от ИИ</h2>
+    <span class="mute12">На основе твоих задач за неделю</span>
+    @if (Model.Week == 1)
+    {
+      <div id="ai-text" class="ai-text">
+        <p class="d14">На этой неделе я познакомился с процессом тестирования продукта и изучил требования к личному кабинету.</p>
+        <p class="d14">Составил 12 тест-кейсов для формы регистрации. Проверил 3 сценария и завёл первые баг-репорты.</p>
+      </div>
+      <p class="mute13n">Проверь факты и дополни результат перед отправкой куратору.</p>
+      <button type="button" id="use-draft" class="btn btn-secondary btn-block" disabled="@Model.Submitted">Использовать черновик</button>
+    }
+    else
+    {
+      <p class="d14">Для этой недели черновика пока нет.</p>
+    }
+    <span class="mute11">решение принимает человек</span>
+  </aside>
+  <form method="post" asp-route-week="@Model.Week" id="diary" class="panel g16 grow">
+    <div class="row top"><h2 class="ed-title grow">Запись за @Model.Range</h2><span class="draft-flag">@(Model.Submitted ? "Отправлено" : "Черновик")</span></div>
+    <div class="toolbar"><b>B</b><span class="m">I</span><span>Подзаголовок</span><span>• Список</span></div>
+    <label class="fld"><span class="fl">Что сделал(а)</span>
+      <textarea class="inp" id="done" name="Input.Done" rows="3" maxlength="4000" readonly="@Model.Submitted">@Model.Input.Done</textarea></label>
+    <label class="fld"><span class="fl">Результат работы *</span>
+      <textarea class="inp @(string.IsNullOrWhiteSpace(Model.Input.Result) ? "warn" : "")" id="result" name="Input.Result" rows="1" maxlength="4000" placeholder="Добавь результат: что удалось улучшить?" readonly="@Model.Submitted">@Model.Input.Result</textarea></label>
+    <label class="fld"><span class="fl">Количество часов *</span>
+      <input class="inp @(Model.Input.Hours is null ? "warn" : "")" id="hours" name="Input.Hours" type="number" min="1" max="60" value="@Model.Input.Hours" placeholder="Укажи количество часов" readonly="@Model.Submitted" /></label>
+    @if (!Model.Submitted)
+    {
+      <div class="alert" id="alert" hidden="@(missing.Count == 0)"><strong id="alert-title">@(missing.Count == 2 ? "Не заполнены 2 поля" : "Не заполнено 1 поле")</strong><span id="alert-text">@string.Join(" и ", missing)</span></div>
+      <div class="row top g12">
+        <button type="submit" class="btn btn-secondary" asp-page-handler="Draft" asp-route-week="@Model.Week" formnovalidate>Сохранить черновик</button>
+        <button type="submit" id="send" class="btn btn-primary" formaction="?week=@(Model.Week)&amp;handler=Submit" disabled="@(missing.Count > 0)">Отправить куратору</button>
+      </div>
+      <span class="mute11">Для отправки заполни обязательные поля.</span>
+    }
+  </form>
+</div>
+
+@if (TempData["DiaryModal"] is string modal)
+{
+  var sent = modal == "sent";
+  <div class="overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <p class="check">✓</p>
+      <h2>@(sent ? "Запись отправлена" : "Черновик сохранён")</h2>
+      <p class="text">
+        @if (sent)
+        {
+          @:Запись за @Model.Range отправлена куратору.
+        }
+        else if (missing.Count == 0)
+        {
+          @:Запись за @Model.Range сохранена. Теперь её можно отправить куратору.
+        }
+        else
+        {
+          @:Запись за @Model.Range сохранена. Вернись к ней позже и заполни обязательные поля (@missing.Count) перед отправкой куратору.
+        }
+      </p>
+      <a class="btn btn-primary btn-block" asp-page="/Student/Diary" asp-route-week="@Model.Week">@(sent ? "Готово" : "Продолжить редактирование")</a>
+    </div>
+  </div>
+}
+<script src="~/js/diary.js" asp-append-version="true"></script>

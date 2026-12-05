@@ -1,0 +1,90 @@
+@page
+@model PostModel
+@{
+    ViewData["Title"] = "Разместить практику";
+    ViewData["Active"] = "post";
+}
+<h1>Разместить практику</h1>
+<p class="lead">Пригласи студентов в команду. Понятные условия помогут найти подходящих кандидатов.</p>
+
+<div class="columns">
+    <form method="post" class="card form">
+        <h2>Основная информация</h2>
+
+        <label class="field">
+            <span>Название практики *</span>
+            <input asp-for="Input.Title" />
+            <span asp-validation-for="Input.Title" class="error"></span>
+        </label>
+        <div class="row">
+            <label class="field">
+                <span>Направление *</span>
+                <select asp-for="Input.Direction" asp-items="Model.Directions"></select>
+                <span asp-validation-for="Input.Direction" class="error"></span>
+            </label>
+            <label class="field">
+                <span>Формат *</span>
+                <select asp-for="Input.Format" asp-items="Model.Formats"></select>
+                <span asp-validation-for="Input.Format" class="error"></span>
+            </label>
+        </div>
+        <div class="row">
+            <label class="field">
+                <span>Город *</span>
+                <input asp-for="Input.City" />
+                <span asp-validation-for="Input.City" class="error"></span>
+            </label>
+            <label class="field">
+                <span>Старт и длительность *</span>
+                <input asp-for="Input.StartAndDuration" />
+                <span asp-validation-for="Input.StartAndDuration" class="error"></span>
+            </label>
+        </div>
+        <div class="row">
+            <label class="field">
+                <span>Занятость</span>
+                <input asp-for="Input.Workload" />
+                <span asp-validation-for="Input.Workload" class="error"></span>
+            </label>
+            <label class="field">
+                <span>Количество мест</span>
+                <input asp-for="Input.Seats" type="text" inputmode="numeric" />
+                <span asp-validation-for="Input.Seats" class="error"></span>
+            </label>
+        </div>
+        <label class="field">
+            <span>Навыки *</span>
+            <input asp-for="Input.Skills" />
+            <span asp-validation-for="Input.Skills" class="error"></span>
+        </label>
+        <label class="field">
+            <span>Задачи студента *</span>
+            <textarea asp-for="Input.Tasks" rows="2"></textarea>
+            <span asp-validation-for="Input.Tasks" class="error"></span>
+        </label>
+        <label class="field">
+            <span>Что предлагаем</span>
+            <input asp-for="Input.Offer" />
+            <span asp-validation-for="Input.Offer" class="error"></span>
+        </label>
+
+        <div class="actions">
+            <button type="submit" class="btn primary" asp-page-handler="Publish">Опубликовать практику</button>
+            <button type="submit" class="btn secondary" asp-page-handler="Draft">Сохранить черновик</button>
+        </div>
+        <p class="note">Публикацию подтверждает ответственный сотрудник компании.</p>
+    </form>
+
+    <aside class="tips">
+        <h3>Хороший старт<br />для будущей команды</h3>
+        <p>Чётко опиши задачи, укажи нагрузку и расскажи, кто будет наставником.</p>
+        <ol>
+            <li>01  Только реальные задачи</li>
+            <li>02  Понятные требования</li>
+            <li>03  Обратная связь студенту</li>
+        </ol>
+        <h4>✨ Проверка описания</h4>
+        <p class="small">Все обязательные разделы на месте. Перед публикацией проверь условия и сроки.</p>
+        <p class="note">решение принимает человек</p>
+    </aside>
+</div>

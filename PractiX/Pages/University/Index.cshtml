@@ -1,0 +1,93 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Обзор";
+    ViewData["Active"] = "overview";
+}
+<div class="heading">
+    <div>
+        <h1>Практика в цифрах</h1>
+        <p class="lead">@Model.Name · @Model.Students @Ru.Plural(Model.Students, "студент", "студента", "студентов") · @Model.Semester</p>
+    </div>
+    <a class="btn secondary" asp-page="/University/Contracts">Открыть договоры →</a>
+</div>
+
+<div class="kpi">
+    <div class="card">
+        <h3>Прошли практику</h3>
+        <b class="num c-brand">@Model.Passed</b>
+        <span>@Model.Share(Model.Passed) от @Model.Students @Ru.Plural(Model.Students, "студента", "студентов", "студентов")</span>
+    </div>
+    <div class="card">
+        <h3>Получили оффер</h3>
+        <b class="num c-pink">@Model.Offers</b>
+        <span>@Model.Share(Model.Offers) от @Model.Students @Ru.Plural(Model.Students, "студента", "студентов", "студентов")</span>
+    </div>
+    <div class="card">
+        <h3>Без места</h3>
+        <b class="num c-warn">@Model.Unplaced</b>
+        <span>Нужна помощь куратора</span>
+    </div>
+</div>
+
+<div class="split">
+    <section class="card chart">
+        <div class="chart-head">
+            <h2 class="h21">Результаты по кафедрам</h2>
+            <span class="note">Студенты</span>
+        </div>
+        <p class="legend"><span class="c-brand">● Прошли практику</span><span class="c-pink-ink">● Получили оффер</span></p>
+
+        @foreach (var d in Model.Departments)
+        {
+            <div class="dept">
+                <div class="dept-name">
+                    <b>@d.Name</b>
+                    <small>@d.Students @Ru.Plural(d.Students, "студент", "студента", "студентов")</small>
+                </div>
+                <div class="bars">
+                    <div class="track"><i class="bar-fill brand" style="width:@Model.Width(d.Passed)%"></i></div>
+                    <div class="track"><i class="bar-fill pink" style="width:@Model.Width(d.Offers)%"></i></div>
+                </div>
+                <div class="vals"><b class="c-brand">@d.Passed</b><b class="c-pink-ink">@d.Offers</b></div>
+            </div>
+        }
+
+        <div class="dept axis">
+            <span></span>
+            <div class="ticks">
+                @foreach (var t in Model.Ticks)
+                {
+                    <span style="left:@Model.Width(t)%">@t</span>
+                }
+            </div>
+            <span></span>
+        </div>
+        <p class="note">Офферы — часть завершивших практику. Данные учебного сценария.</p>
+    </section>
+
+    <aside class="watch">
+        <h3>На контроле</h3>
+        <p class="big">@Model.Unplaced @Ru.Plural(Model.Unplaced, "студент", "студента", "студентов")<br />ещё без места</p>
+        <p class="small muted">Свяжись с кафедрами и предложи студентам подходящие компании.</p>
+        @if (Model.Flagged > 0)
+        {
+            <p class="ai-line">✨ @Model.Flagged @Ru.Plural(Model.Flagged, "договор", "договора", "договоров")<br />с пропущенными полями</p>
+            <p class="note">ИИ отмечает возможные ошибки, решение принимает человек.</p>
+            <a class="btn primary" asp-page="/University/Contracts" asp-route-issues="1">Проверить договоры →</a>
+        }
+        else
+        {
+            <p class="ai-line">✨ Все договоры<br />без замечаний</p>
+            <a class="btn primary" asp-page="/University/Contracts">Открыть договоры →</a>
+        }
+    </aside>
+</div>
+
+<section class="card quick">
+    <div>
+        <h2 class="h21">Оценки и сертификаты — одним импортом</h2>
+        <p class="small muted">Загрузи CSV, проверь строки и подтверди обновление профилей.</p>
+    </div>
+    <a class="btn secondary" asp-page="/University/Import">Загрузить CSV</a>
+</section>

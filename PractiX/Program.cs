@@ -1,0 +1,10 @@
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRazorPages();
+builder.Services.AddSingleton<PractiX.Services.CompanyStore>();
+builder.Services.AddSingleton<PractiX.Services.DiaryStore>();
+builder.Services.AddSingleton<PractiX.Services.ResumeFileStore>();
+builder.Services.AddSingleton<PractiX.Services.UniversityStore>();
+var app = builder.Build();
+app.UseStaticFiles();
+app.MapRazorPages();
+app.Run();

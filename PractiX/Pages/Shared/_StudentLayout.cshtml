@@ -1,0 +1,33 @@
+@{
+    Layout = "_Layout";
+    var active = ViewData["Active"]?.ToString();
+    var nav = new[] {
+        ("Главная", "/Student", "home"), ("Поиск", "/Student/Search", "search"),
+        ("Заявки", "/Student/Applications", "apps"), ("Дневник", "/Student/Diary", "diary"), ("Резюме", "/Student/Resume", "cv")
+    };
+}
+<header class="topbar">
+  <span class="logo">Practi<b>X</b></span>
+  <span class="crumb">Рабочее пространство / Студент</span>
+  <span class="loc">Ташкент  ·  RU</span>
+  <span class="who">Демо-студент · Webster</span>
+</header>
+<div class="shell">
+  <aside class="side">
+    <span class="side-label">СТУДЕНТ</span>
+    @foreach (var (text, href, key) in nav)
+    {
+      <a class="nav @(active == key ? "on" : "")" href="@href">@text</a>
+    }
+    <div class="help">
+      <strong>Всё в одном месте</strong>
+      <p>От первой заявки<br />до первого оффера.</p>
+      <a href="#">Центр помощи ↗</a>
+    </div>
+    <a class="nav" href="/">← Сменить роль</a>
+  </aside>
+  <main class="main">
+    <div class="demo-ctx"><b>PRACTIX  /  СТУДЕНТ</b><span>•  Демо · все данные вымышлены</span></div>
+    @RenderBody()
+  </main>
+</div>

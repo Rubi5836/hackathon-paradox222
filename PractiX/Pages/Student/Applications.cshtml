@@ -1,0 +1,50 @@
+@page
+@model PractiX.Pages.Student.ApplicationsModel
+@{
+    Layout = "_StudentLayout"; ViewData["Title"] = "PractiX · Заявки"; ViewData["Active"] = "apps";
+    var stages = new[] {
+        ("01  ✓", "Подана", "1 сентября", "c1"), ("02  •", "Одобрена", "3 сентября", "c2"),
+        ("03  →", "Договор подписан", "Ожидает подписи", "c3"), ("04  →", "Практика идёт", "После договора", "c4"),
+        ("05  →", "Завершена", "После отзыва", "c5")
+    };
+}
+<div class="row top g12"><h1 class="h1 grow">Мои заявки</h1><a class="btn btn-secondary" asp-page="/Student/Search">Найти ещё практики</a></div>
+<p class="mute14">3 заявки · все этапы и документы в одном месте</p>
+<section class="panel g16">
+  <div class="row top">
+    <div class="grow col4"><h2 class="sel-title">Frontend-стажёр · DemoLab</h2><p class="sub">Заявка PX-1001 · подана 1 сентября · Ташкент</p></div>
+    <span class="pill c2">Одобрена</span>
+  </div>
+  <div class="stages">
+    @foreach (var (num, name, date, cls) in stages)
+    {
+      <div class="stage @cls"><div class="box">@num</div><span class="name">@name</span><span class="date">@date</span></div>
+    }
+  </div>
+  <div class="step"><strong>Следующий шаг: подпиши договор</strong><p>Компания одобрила заявку. Университет готовит договор — уведомим, когда он появится.</p></div>
+</section>
+<div class="row top g24">
+  <section class="panel g16 col-l">
+    <h2 class="box-title">Другие заявки</h2>
+    <div class="row top app"><div class="grow col4"><strong>UI/UX-стажёр</strong><span class="mute12">Pixel Studio · подана 2 сентября</span></div><span class="pill c1">Подана</span></div>
+    <div class="row top app"><div class="grow col4"><strong>QA-стажёр</strong><span class="mute12">Cloud Team · с 1 сентября</span></div><span class="pill c4">Практика идёт</span></div>
+    <a class="btn btn-secondary self-start" href="/Student/Diary">Открыть дневник QA-практики →</a>
+  </section>
+</div>
+
+<button type="button" id="ai-fab" class="ai-fab" aria-label="Открыть ИИ-помощника" aria-expanded="false" aria-controls="ai-chat">✨</button>
+<section id="ai-chat" class="ai-chat" aria-label="ИИ-помощник" hidden>
+  <header><div><h2 class="ai-title">✨ ИИ-помощник</h2><span class="mute11">решение принимает человек</span></div>
+    <button type="button" id="ai-close" aria-label="Закрыть">✕</button></header>
+  <div id="ai-log" class="ai-log" aria-live="polite">
+    <div class="ai-msg">Привет! Напиши, куда хочешь подать заявку, и я сравню твои навыки с требованиями.</div>
+  </div>
+  <div class="ai-chips">
+    <button type="button">Frontend</button><button type="button">Backend</button><button type="button">UI/UX</button><button type="button">Статус заявки</button>
+  </div>
+  <form id="ai-form" class="msg">
+    <input id="ai-input" maxlength="200" autocomplete="off" placeholder="Задать вопрос…" aria-label="Вопрос" />
+    <button type="submit" aria-label="Отправить">↑</button>
+  </form>
+</section>
+<script src="~/js/assistant.js" asp-append-version="true"></script>

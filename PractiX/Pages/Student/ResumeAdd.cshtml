@@ -1,0 +1,18 @@
+@page
+@model PractiX.Pages.Student.ResumeAddModel
+@{ Layout = "_StudentLayout"; ViewData["Title"] = "PractiX · Добавьте файл"; ViewData["Active"] = "cv"; }
+<div class="col6">
+  <h1 class="h1">Добавьте файл</h1>
+  <p class="mute14">PDF, DOC, DOCX, JPG или PNG · до 10 МБ</p>
+</div>
+<form method="post" enctype="multipart/form-data" class="panel">
+  <input class="file-input" type="file" name="upload" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-label="Файл" required />
+  @if (Model.Error != null)
+  {
+    <div class="alert" role="alert"><strong>@Model.Error</strong></div>
+  }
+  <div class="row g12">
+    <button type="submit" class="btn btn-primary">Добавить</button>
+    <a class="btn btn-secondary" asp-page="/Student/Resume">← К резюме</a>
+  </div>
+</form>

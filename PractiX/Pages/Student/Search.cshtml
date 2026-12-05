@@ -1,0 +1,40 @@
+@page
+@model PractiX.Pages.Student.SearchModel
+@{ Layout = "_StudentLayout"; ViewData["Title"] = "PractiX · Поиск"; ViewData["Active"] = "search"; }
+<h1 class="h1">Найди практику под свои навыки</h1>
+<p class="mute14 mt">Начни карьеру в Ташкенте. Учись у команд, которые готовы делиться опытом.</p>
+<section class="panel">
+  <form method="get" class="search">
+    <label class="field"><span class="lbl">Профессия</span><input class="val query" type="search" name="q" value="@Model.Q" maxlength="80" autocomplete="off" /></label>
+    <button type="submit" class="btn btn-primary">Найти практики</button>
+  </form>
+  <div class="chips"><span class="lbl">Специальность</span>
+    @foreach (var s in Model.SpecChips)
+    {
+      <a class="chip @(Model.ActiveSpec == s ? "on" : "")" asp-page="/Student/Search" asp-route-spec="@s">@s</a>
+    }
+  </div>
+  <div class="chips">
+    <details class="dd">
+      <summary class="chip @(Model.ActiveDirection != null ? "on" : "")">@(Model.ActiveDirection ?? "Направление") ⌄</summary>
+      <div class="dd-list">
+        @foreach (var d in Model.DirectionChips)
+        {
+          <a class="@(Model.ActiveDirection == d ? "on" : "")" asp-page="/Student/Search" asp-route-q="@d">@d</a>
+        }
+      </div>
+    </details>
+    <span class="chip">Ташкент ⌄</span><span class="chip">Любой формат ⌄</span>
+  </div>
+</section>
+<div class="row top"><h3 class="grow h3b">Подходящие практики</h3><span class="mute13">@Model.Results.Count @Model.CountText  ·  Сначала подходящие ⌄</span></div>
+@if (Model.Results.Count == 0)
+{
+  <p class="mute14">Ничего не найдено. Попробуйте другое слово, например «медицина» или «маркетинг».</p>
+}
+<div class="grid3 wrap">
+  @foreach (var item in Model.Results) { <partial name="_InternshipCard" model="item" /> }
+</div>
+<div class="why"><strong>✨ Почему эти предложения?</strong>
+  <p>ИИ сравнивает навыки из резюме и требования практики. Процент — подсказка, а не оценка студента.</p>
+  <span>решение принимает человек</span></div>

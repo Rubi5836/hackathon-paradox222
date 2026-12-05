@@ -1,0 +1,28 @@
+@page
+@model PractiX.Pages.Student.IndexModel
+@{ Layout = "_StudentLayout"; ViewData["Title"] = "PractiX · Студент"; ViewData["Active"] = "home"; }
+<div class="row">
+  <div class="grow col4"><h1 class="h1">Твой следующий шаг — здесь</h1><p class="mute14">Webster · Информационные технологии · 3 курс</p></div>
+  <a class="btn btn-primary" asp-page="/Student/Search">Найти практику →</a>
+</div>
+<section class="hero">
+  <div class="hero-msg">
+    <span class="eyebrow-w">НОВЫЙ СЕМЕСТР. НОВЫЕ ВОЗМОЖНОСТИ.</span>
+    <h2>Твои навыки уже нужны<br />реальным командам</h2>
+    <p>Заполни профиль и получай более точные рекомендации.</p>
+  </div>
+  <div class="hero-prog">
+    <span class="lbl-w">Профиль заполнен</span>
+    <span class="big">@Model.ProfilePercent%</span>
+    <div class="track"><div class="fill" style="width:@(Model.ProfilePercent)%"></div></div>
+    <a class="btn btn-secondary" href="/Student/Resume">Дополнить резюме</a>
+  </div>
+</section>
+<div class="row top">
+  <div class="grow col4"><h3 class="h3">✨ ИИ рекомендует</h3><p class="mute12">Подборка по твоим навыкам · решение принимает человек</p></div>
+  <a class="btn btn-secondary" asp-page="/Student/Search">Все практики →</a>
+</div>
+<div class="grid3">
+  @foreach (var item in Model.Recommended) { <partial name="_InternshipCard" model="item" /> }
+</div>
+<div class="next"><strong>До старта практики осталось 12 дней</strong><p>У тебя 1 одобренная заявка. Проверь договор и согласуй детали с куратором.</p></div>

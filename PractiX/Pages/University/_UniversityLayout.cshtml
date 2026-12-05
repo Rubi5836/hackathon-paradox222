@@ -1,0 +1,46 @@
+@{
+    var active = ViewData["Active"] as string;
+    string Css(string key) => active == key ? "nav-item active" : "nav-item";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — PractiX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="~/css/company.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/university.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">Practi<span>X</span></div>
+        <p class="crumb">Рабочее пространство / Университет</p>
+        <p class="city">Ташкент  ·  RU</p>
+        <div class="profile">Куратор · Webster</div>
+    </header>
+    <div class="shell">
+        <nav class="sidebar">
+            <p class="role">УНИВЕРСИТЕТ</p>
+            <a class="@Css("overview")" asp-page="/University/Index">Обзор</a>
+            <a class="@Css("import")" asp-page="/University/Import">Оценки и сертификаты</a>
+            <a class="@Css("contracts")" asp-page="/University/Contracts">Договоры</a>
+            <div class="help">
+                <strong>Всё в одном месте</strong>
+                <p>От первой заявки<br />до первого оффера.</p>
+                <a href="#">Центр помощи ↗</a>
+            </div>
+            <a class="nav-item" href="/">← Сменить роль</a>
+        </nav>
+        <main class="content">
+            <div class="demo"><b>PRACTIX  /  УНИВЕРСИТЕТ</b><span>•  Демо · все данные вымышлены</span></div>
+            @if (TempData["Flash"] is string flash)
+            {
+                <div class="flash" role="status">@flash</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

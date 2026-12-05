@@ -1,0 +1,112 @@
+/* Раздел «Университет». Базовые стили — company.css (шапка, меню, карточки, кнопки). */
+:root{--pink:#ff6b9d;--pink-ink:#cc3d6e;--warn:#a35a14;--warn-bg:#fff8ee;--warn-line:#f6dcb4;--ok:#21825b}
+.c-brand{color:var(--accent)}.c-pink{color:var(--pink-ink)}.c-pink-ink{color:var(--pink-ink)}.c-warn{color:var(--warn)}
+.warn{color:var(--warn)}.ok{color:var(--ok)}
+.heading .btn{flex:none}
+
+/* Обзор */
+.kpi{display:flex;gap:20px}
+.kpi .card{flex:1;padding:24px;display:flex;flex-direction:column;gap:8px}
+.kpi h3{font:500 14px/20px Inter,sans-serif;color:var(--muted)}
+.kpi .num{font:700 42px/61px Inter,sans-serif}
+.kpi span{font-size:12px;color:var(--muted)}
+
+.split{display:flex;gap:24px;align-items:flex-start}
+.chart{flex:none;width:744px;max-width:100%;padding:24px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.legend{display:flex;gap:24px;font-size:12px;font-weight:500;margin-bottom:20px}
+.dept{display:grid;grid-template-columns:110px 1fr 45px;gap:16px;align-items:center;margin-bottom:20px}
+.dept-name{display:flex;flex-direction:column;gap:2px}
+.dept-name b{font-size:13px;font-weight:600}
+.dept-name small{font-size:10px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:6px}
+.track{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:6px}
+.bar-fill.brand{background:var(--accent)}
+.bar-fill.pink{background:var(--pink)}
+.vals{display:flex;flex-direction:column;gap:2px;font-size:12px;text-align:left}
+.dept.axis{margin:-4px 0 18px}
+.ticks{position:relative;height:15px;font-size:10px;color:var(--muted)}
+.ticks span{position:absolute;top:0;transform:translateX(-50%)}
+
+.watch{flex:1;min-width:0;background:var(--soft);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.watch h3{font:600 22px/1.45 Inter,system-ui,sans-serif;color:var(--accent)}
+.watch .big{font:600 24px/1.45 Inter,sans-serif}
+.watch .ai-line{font:600 20px/1.45 Inter,sans-serif;color:var(--accent)}
+
+.quick{padding:20px;display:flex;align-items:center;gap:20px}
+.quick>div{flex:1;display:flex;flex-direction:column;gap:4px}
+.quick .btn{flex:none}
+
+/* Импорт */
+.steps{padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:13px;font-weight:600;color:#5a566a}
+.steps .on{color:var(--accent)}
+.drop{background:var(--soft);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;border:2px dashed transparent}
+.drop.drag{border-color:var(--accent)}
+.drop-head{display:flex;gap:24px;align-items:flex-start;justify-content:space-between}
+.drop-head>div{display:flex;flex-direction:column;gap:6px}
+.drop-title{font:600 22px/1.45 Inter,sans-serif;color:var(--accent)}
+.file{background:#fff;border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.file span{font-size:12px;color:var(--muted)}
+.cols{font-size:12px;font-weight:500;color:var(--accent)}
+
+.preview{padding:24px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.preview-head span{font-size:13px;font-weight:500}
+
+.ut-row{display:grid;grid-template-columns:var(--cols);gap:16px;align-items:center;padding:12px;font-size:12px;border-radius:8px}
+.ut-head{background:var(--bg);color:var(--muted);font-size:12px}
+.preview .ut-row{margin-top:12px}
+.preview .ut-head{margin-top:0}
+.cols5{--cols:165fr 175fr 100fr 270fr 230fr}
+.cols6{--cols:145fr 163fr 140fr 185fr 203fr 120fr}
+.ut-row.bad{background:var(--warn-bg)}
+
+.alert{background:#fff1de;color:var(--warn);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.alert b{font-size:14px;font-weight:600}
+.alert p{font-size:12px}
+.actions form{display:contents}
+.actions .btn{align-self:center}
+.actions .btn[disabled]{opacity:.5;cursor:default}
+
+/* Договоры */
+.ai{background:var(--soft);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.ai h2{font:600 19px/1.45 Inter,sans-serif;color:var(--accent)}
+.ai p{color:var(--muted)}
+
+.reg .filters{align-items:center}
+.reg .filters p{font-size:17px}
+.sel{position:relative;padding:0;align-items:center}
+.sel select{appearance:none;background:transparent;border:0;color:var(--accent);font-weight:600;font-size:14px;line-height:20px;height:44px;padding:0 34px 0 20px;cursor:pointer}
+.sel::after{content:"⌄";position:absolute;right:16px;top:50%;transform:translateY(-62%);pointer-events:none;color:var(--accent)}
+.reg .ut-row{padding:12px;margin:0;border-bottom:.5px solid #f0edf6;border-radius:0;font-size:13px}
+.reg .ut-head{margin-top:0;border:0;border-radius:8px;font-size:12px}
+.reg .contract{min-height:68px}
+.reg .contract.sel-row{background:#fbfaff}
+.reg .name small{font-size:11px}
+.reg .ut-row .btn{padding:12px 16px}
+.reg .badge{white-space:nowrap}
+.badge.purple{background:var(--soft);color:var(--accent)}
+.badge.orange{background:#fff1de;color:var(--warn)}
+.badge.neutral{background:#ececf2;color:#6b6779}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+.detail{padding:24px}
+.detail form{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.detail h2{font:600 20px/1.45 Montserrat,Inter,sans-serif}
+.pair{display:flex;gap:20px;width:100%}
+.pair .field{flex:1;min-width:0}
+.field input.need{background:var(--warn-bg);border-color:var(--warn-line)}
+.field input.need::placeholder{color:var(--warn)}
+.field input.need:not(:placeholder-shown){background:var(--bg);border-color:var(--line)}
+.detail .actions{width:100%}
+
+@media (max-width:1300px){
+  .split{flex-direction:column;align-items:stretch}
+  .chart{width:100%}
+}
+
+/* Заголовки блоков — Inter, как в макете (h1 остаётся Montserrat) */
+.chart-head h2,.preview-head h2{font:600 20px/1.45 Inter,system-ui,sans-serif}
+.quick h2{font:600 18px/1.45 Inter,system-ui,sans-serif}
+.sidebar .nav-item{white-space:nowrap}

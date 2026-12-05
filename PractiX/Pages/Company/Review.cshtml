@@ -1,0 +1,93 @@
+@page "{id?}"
+@model ReviewModel
+@{
+    ViewData["Title"] = "Отзыв о студенте";
+    ViewData["Active"] = "review";
+}
+<h1>Отзыв о студенте</h1>
+<p class="lead">Помоги студенту увидеть свой прогресс и сделать следующий шаг.</p>
+
+<div class="columns">
+    <form method="post" class="card form">
+        <h2 class="h21">Итоги практики</h2>
+        <div class="row criteria">
+            <label>
+                <span>Качество работы</span>
+                <select asp-for="Input.Quality" asp-items="Model.Marks"></select>
+            </label>
+            <label>
+                <span>Самостоятельность</span>
+                <select asp-for="Input.Independence" asp-items="Model.Marks"></select>
+            </label>
+            <label>
+                <span>Коммуникация</span>
+                <select asp-for="Input.Communication" asp-items="Model.Marks"></select>
+            </label>
+        </div>
+        <label class="field">
+            <span>Что получилось хорошо *</span>
+            <textarea asp-for="Input.Strengths" rows="2"></textarea>
+            <span asp-validation-for="Input.Strengths" class="error"></span>
+        </label>
+        <label class="field">
+            <span>Зоны роста</span>
+            <input asp-for="Input.Growth" />
+        </label>
+        <label class="field">
+            <span>Рекомендация для будущего работодателя</span>
+            <input asp-for="Input.Recommendation" />
+        </label>
+        <label class="toggle">
+            <input asp-for="Input.AllowInResume" type="checkbox" />
+            <span>Разрешить студенту добавить отзыв в резюме</span>
+        </label>
+        <div class="actions">
+            <button type="submit" class="btn primary">Отправить отзыв</button>
+        </div>
+    </form>
+
+    <aside class="card student">
+        <h3>Студент @Model.Student.Id</h3>
+        <p class="meta">@Model.Student.University · Ташкент<br />@(Model.Student.Track)-стажёр · DemoLab</p>
+        <span class="badge green">Завершена</span>
+        <p class="hours">6 недель · 120 часов</p>
+        <p class="small muted">Практика завершена 28 августа. Оценка и отзыв будут доступны университету.</p>
+        <div class="offer">
+            <h4>Продолжить вместе?</h4>
+            <p class="small">Пригласи студента обсудить постоянную работу в команде.</p>
+            <form method="post" asp-page-handler="Offer" asp-route-id="@Model.Student.Id">
+                <button type="submit" class="btn primary wide" disabled="@Model.OfferSent">
+                    @(Model.OfferSent ? "Предложение отправлено" : "Предложить работу")
+                </button>
+            </form>
+            <p class="note">Предложение отправляет сотрудник компании.</p>
+        </div>
+        <a class="btn secondary" asp-page="/Company/Candidates">← К кандидатам</a>
+    </aside>
+</div>
+
+@if (TempData["Modal"] is string modal)
+{
+    var isOffer = modal == "offer";
+    <div class="overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <p class="check" aria-hidden="true">✓</p>
+            <h2 id="modal-title">@(isOffer ? "Предложение отправлено" : "Отзыв отправлен")</h2>
+            @if (isOffer)
+            {
+                <p class="text">Студент @Model.Student.Id получит приглашение обсудить позицию junior @Model.Student.Track в DemoLab. Условия работы согласуются лично.</p>
+            }
+            else
+            {
+                <p class="text">
+                    Оценки и обратная связь по практике студента @Model.Student.Id доступны университету.
+                    @if (TempData["InResume"] is true)
+                    {
+                        @:Студент сможет добавить отзыв в резюме.
+                    }
+                </p>
+            }
+            <a class="btn primary wide" asp-page="/Company/Review" asp-route-id="@Model.Student.Id" autofocus>@(isOffer ? "Готово" : "Вернуться к отзыву")</a>
+        </div>
+    </div>
+}

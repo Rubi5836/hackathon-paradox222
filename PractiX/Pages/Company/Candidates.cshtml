@@ -1,0 +1,77 @@
+@page
+@model CandidatesModel
+@{
+    ViewData["Title"] = "Кандидаты";
+    ViewData["Active"] = "candidates";
+}
+<div class="heading">
+    <div>
+        <h1>Кандидаты</h1>
+        <p class="lead">DemoLab · все практики · осенний набор</p>
+    </div>
+    <a class="btn primary" asp-page="/Company/Post">+ Разместить практику</a>
+</div>
+
+<div class="stats">
+    <div class="card"><b>@Model.Total</b><span>Кандидатов</span></div>
+    <div class="card"><b>@Model.Waiting</b><span>Ждут решения</span></div>
+    <div class="card"><b>@Model.Approved</b><span>Одобрена заявка</span></div>
+    <div class="card"><b>@Model.Completed</b><span>Завершил практику</span></div>
+</div>
+
+<div class="hint">
+    <h3>✨ Совпадение — ориентир, а не вердикт</h3>
+    <p>ИИ сравнивает навыки и требования. Балл передан университетом; решение принимает человек.</p>
+</div>
+
+<section class="card table">
+    <div class="filters">
+        <p>Все кандидаты  @Model.Rows.Count</p>
+        <form method="get">
+            <input type="hidden" name="sort" value="@Model.Sort" />
+            @Html.DropDownList("university", Model.Universities,
+                new { @class = "btn outline", aria_label = "Вуз", onchange = "this.form.submit()" })
+        </form>
+        <a class="btn outline" asp-page="/Company/Candidates"
+           asp-route-university="@Model.University"
+           asp-route-sort="@(Model.Sort == "asc" ? "desc" : "asc")">По совпадению @(Model.Sort == "asc" ? "↑" : "↓")</a>
+    </div>
+
+    <div class="tr th">
+        <div>Имя</div><div>Вуз</div><div>Навыки</div><div>Балл</div><div>Совпадение</div><div>Решение</div>
+    </div>
+    @foreach (var c in Model.Rows)
+    {
+        <div class="tr">
+            <div class="name"><b>Студент @c.Id</b><small>@c.Track · @CandidatesModel.StatusText(c.Status)</small></div>
+            <div>@c.University</div>
+            <div class="muted">@c.Skills</div>
+            <div class="score">@CandidatesModel.Score(c.Score)</div>
+            <div class="match">@c.Match%</div>
+            <div>
+                @switch (c.Status)
+                {
+                    case CandidateStatus.Completed:
+                        <a class="btn secondary" asp-page="/Company/Review" asp-route-id="@c.Id">Оставить отзыв →</a>
+                        break;
+                    case CandidateStatus.Approved:
+                        <span class="badge blue">Одобрена</span>
+                        break;
+                    case CandidateStatus.Rejected:
+                        <span class="badge grey">Отклонена</span>
+                        break;
+                    default:
+                        <form method="post" class="decide">
+                            <input type="hidden" name="id" value="@c.Id" />
+                            <input type="hidden" name="university" value="@Model.University" />
+                            <input type="hidden" name="sort" value="@Model.Sort" />
+                            <button type="submit" class="btn primary compact" asp-page-handler="Approve">Одобрить</button>
+                            <button type="submit" class="btn outline compact" asp-page-handler="Reject">Отклонить</button>
+                        </form>
+                        break;
+                }
+            </div>
+        </div>
+    }
+    <p class="note">Показаны @Model.Rows.Count из @Model.Total · вымышленные профили для демонстрации</p>
+</section>

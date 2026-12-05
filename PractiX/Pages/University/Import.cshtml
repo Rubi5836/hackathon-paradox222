@@ -1,0 +1,104 @@
+@page
+@model ImportModel
+@{
+    ViewData["Title"] = "Оценки и сертификаты";
+    ViewData["Active"] = "import";
+    var p = Model.Pending;
+    var done = Model.ModalText is not null;
+}
+<h1>Оценки и сертификаты</h1>
+<p class="lead">Импортируй результаты практики в профили студентов @Model.UniversityName.</p>
+
+<div class="card steps">
+    <span class="on">01  Загрузить CSV</span>
+    <span class="@(p is not null || done ? "on" : "")">02  Проверить данные</span>
+    <span class="@(done ? "on" : "")">03  Подтвердить импорт</span>
+</div>
+
+<form method="post" enctype="multipart/form-data" asp-page-handler="Upload">
+    <section class="drop" id="dropzone">
+        <div class="drop-head">
+            <div>
+                <h2 class="drop-title">↑  Перетащи CSV или выбери файл</h2>
+                <p class="small muted">UTF-8 · до 10 МБ · оценки и ссылки на сертификаты</p>
+            </div>
+            <button type="button" class="btn primary" data-pick>Выбрать CSV</button>
+        </div>
+        <input type="file" id="csv-input" name="file" accept=".csv,text/csv" hidden />
+        @if (p is not null)
+        {
+            <div class="file">
+                <b>✓  @p.FileName</b>
+                <span>@p.Rows.Count @Ru.Plural(p.Rows.Count, "строка", "строки", "строк") · @Model.SizeText(p.SizeBytes)</span>
+            </div>
+        }
+        <p class="cols">Столбцы: student_id · university · grade · certificate_url</p>
+    </section>
+</form>
+
+@if (p is null)
+{
+    <form method="post" asp-page-handler="Sample" class="actions">
+        <button type="submit" class="btn outline">Загрузить пример</button>
+        <a class="btn outline" asp-page-handler="SampleCsv">Скачать пример CSV</a>
+    </form>
+}
+else
+{
+    <section class="card preview">
+        <div class="preview-head">
+            <h2 class="h21">Предпросмотр данных</h2>
+            <span class="@(p.Errors > 0 ? "warn" : "ok")">@Model.CountText(p)</span>
+        </div>
+        <div class="ut-row ut-head cols5"><span>Студент</span><span>Университет</span><span>Оценка</span><span>Сертификат</span><span>Проверка</span></div>
+        @foreach (var r in p.Rows)
+        {
+            <div class="ut-row cols5 @(r.IsValid ? "" : "bad")">
+                <span>Студент @r.StudentId</span>
+                <span>@r.University</span>
+                <span>@(r.Grade?.ToString() ?? "—")</span>
+                <span>@r.CertificateUrl</span>
+                <span class="@(r.IsValid ? "ok" : "warn")">@(r.IsValid ? "Готово" : r.Error)</span>
+            </div>
+        }
+    </section>
+
+    @if (p.Errors > 0)
+    {
+        <div class="alert">
+            @foreach (var e in p.Rows.Where(x => !x.IsValid).Take(3))
+            {
+                <b>@e.BannerError</b>
+            }
+            @if (p.Errors > 3)
+            {
+                <b>…и ещё @(p.Errors - 3)</b>
+            }
+            <p>Исправь CSV и загрузи повторно или импортируй только @p.Ready @Ru.Plural(p.Ready, "корректную строку", "корректные строки", "корректных строк"). Данные с ошибками не изменятся.</p>
+        </div>
+    }
+
+    <div class="actions">
+        <form method="post" asp-page-handler="Confirm">
+            <button type="submit" class="btn primary" disabled="@(p.Ready == 0)">Импортировать @p.Ready @Ru.Plural(p.Ready, "строку", "строки", "строк")</button>
+        </form>
+        <button type="button" class="btn secondary" data-pick>Заменить CSV</button>
+        <a class="btn secondary" asp-page="/University/Contracts">К договорам →</a>
+    </div>
+}
+
+@if (Model.ModalText is string modalText)
+{
+    <div class="overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <p class="check" aria-hidden="true">✓</p>
+            <h2 id="modal-title">Импорт завершён</h2>
+            <p class="text">@modalText</p>
+            <a class="btn primary wide" asp-page="/University/Import" autofocus>Вернуться к импорту</a>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/import.js" asp-append-version="true"></script>
+}

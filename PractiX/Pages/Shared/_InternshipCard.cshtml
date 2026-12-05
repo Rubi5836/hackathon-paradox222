@@ -1,0 +1,9 @@
+@model Internship
+<article class="card">
+  <div class="meta"><span class="co">@Model.Company · @Model.Direction</span><span class="badge">@Model.Match%</span></div>
+  <h3 class="card-title">@Model.Title</h3>
+  <p class="sub">Ташкент · гибридный формат</p>
+  <p class="skills">@string.Join("   ·   ", Model.Skills)</p>
+  <div class="det"><p>@Model.Weeks недель · @Model.Hours ч/нед.</p><p>Старт @Model.Start</p></div>
+  <a class="btn btn-primary btn-block" href="/Student/Applications">Записаться</a>
+</article>

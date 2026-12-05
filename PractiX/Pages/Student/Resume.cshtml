@@ -1,0 +1,59 @@
+@page
+@model PractiX.Pages.Student.ResumeModel
+@{
+    Layout = "_StudentLayout"; ViewData["Title"] = "PractiX · Резюме"; ViewData["Active"] = "cv";
+    var cards = new[] {
+        ("Оценки", "4,7 / 5", "Средний балл по профильным дисциплинам", "Webster · весенний семестр", true),
+        ("Сертификаты", "2 сертификата", "Основы React · Тестирование веб-приложений", "Учебные сертификаты · 2026", true),
+        ("Проекты", "Личный кабинет студента", "React · адаптивный интерфейс · учебный проект", "Открыть проект ↗", true),
+        ("Отзыв компании", "«Внимателен к деталям»", "Учебный отзыв по вводной практике: задачи выполнены в срок, обратная связь принята.", "Учебная компания Campus Lab · июнь 2026", false)
+    };
+}
+<div class="row top">
+  <div class="grow col6"><h1 class="h1">Моё резюме</h1><p class="mute14">Покажи работодателям то, чем гордишься</p></div>
+  <a class="btn btn-secondary" asp-page="/Student/ResumeAdd">+ Дополнить резюме</a>
+  <a class="btn btn-primary" asp-page="/Student/Search">Найти практики →</a>
+</div>
+<section class="profile">
+  <h2>Frontend-разработчик / QA</h2>
+  <p class="p14">Демо-студент 001 · Webster · Ташкент · 3 курс</p>
+  <p class="p13">JavaScript    React    HTML / CSS    Git    Тестирование</p>
+  <span class="p12">Профиль заполнен на 80% · добавь ссылку на портфолио</span>
+</section>
+<div class="res">
+  @for (var r = 0; r < cards.Length; r += 2)
+  {
+    <div class="res-row">
+      @for (var i = r; i < r + 2; i++)
+      {
+        var c = cards[i];
+        <div class="rcard">
+          <span class="r-lbl">@c.Item1</span>
+          <strong class="r-val">@c.Item2</strong>
+          <span class="r-desc">@c.Item3</span>
+          <span class="r-meta">@c.Item4</span>
+          <div class="vis"><span>Показывать работодателям</span><button type="button" class="tgl @(c.Item5 ? "on" : "")" aria-label="Показывать работодателям"></button></div>
+        </div>
+      }
+    </div>
+  }
+</div>
+@if (Model.Files.Count > 0)
+{
+  <section class="rcard files">
+    <span class="r-lbl">Мои файлы</span>
+    @foreach (var f in Model.Files)
+    {
+      <div class="file-row">
+        <a href="?handler=File&amp;id=@f.Id">@f.Name</a>
+        <span class="r-meta">@(Math.Max(1, f.Size / 1024)) КБ</span>
+        <form method="post">
+          <input type="hidden" name="id" value="@f.Id" />
+          <button type="submit" class="btn btn-secondary" formaction="?handler=Delete">Удалить</button>
+        </form>
+      </div>
+    }
+  </section>
+}
+<div class="privacy">Ты управляешь видимостью: скрытые блоки видны только тебе и куратору университета.</div>
+<script>document.querySelectorAll('.tgl').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));</script>
